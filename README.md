@@ -63,7 +63,7 @@ environment:
 First, build the Docker image:
 
 ```bash
-docker-compose build
+docker compose build
 ```
 
 This will download the Ubuntu base image and install all required dependencies (Git, PowerShell, Docker, etc.).
@@ -71,13 +71,13 @@ This will download the Ubuntu base image and install all required dependencies (
 ### 5. Start the Agent
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 Monitor the startup:
 
 ```bash
-docker-compose logs -f azdo-agent
+docker compose logs -f azdo-agent
 ```
 
 You should see messages about Docker starting and the agent configuring. The agent will register with your Azure DevOps organization. This may take 2-3 minutes on the first startup.
@@ -138,7 +138,7 @@ Check [Azure Pipelines Agent releases](https://github.com/microsoft/azure-pipeli
 - Verify `AZP_URL` is correct and accessible
 - Check that `AZP_TOKEN` is valid and not expired
 - Ensure the token has the required scopes (Agent Pools: read, manage)
-- Check logs: `docker-compose logs azdo-agent`
+- Check logs: `docker compose logs azdo-agent`
 
 ### Docker commands fail in jobs
 - The container uses Docker-in-Docker with `vfs` storage driver
@@ -148,7 +148,7 @@ Check [Azure Pipelines Agent releases](https://github.com/microsoft/azure-pipeli
 ### Container exits immediately
 - Verify all required environment variables are set in `.env`
 - Check that the `.env` file is in the same directory as `compose.yaml`
-- Review Docker daemon logs: `docker-compose logs azdo-agent`
+- Review Docker daemon logs: `docker compose logs azdo-agent`
 
 ## Cleanup
 
@@ -156,7 +156,7 @@ To remove the agent and clean up:
 
 ```bash
 # Stop and remove the container
-docker-compose down
+docker compose down
 
 # Remove the agent from Azure DevOps (optional)
 # The agent will be marked as offline after 30 days of inactivity
