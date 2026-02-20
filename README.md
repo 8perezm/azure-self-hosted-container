@@ -58,7 +58,17 @@ environment:
   AZP_AGENT_NAME: docker-agent-01
 ```
 
-### 4. Start the Agent
+### 4. Build the Container
+
+First, build the Docker image:
+
+```bash
+docker-compose build
+```
+
+This will download the Ubuntu base image and install all required dependencies (Git, PowerShell, Docker, etc.).
+
+### 5. Start the Agent
 
 ```bash
 docker-compose up -d
@@ -70,7 +80,7 @@ Monitor the startup:
 docker-compose logs -f azdo-agent
 ```
 
-You should see messages about Docker starting and the agent configuring. The agent will register with your Azure DevOps organization.
+You should see messages about Docker starting and the agent configuring. The agent will register with your Azure DevOps organization. This may take 2-3 minutes on the first startup.
 
 ## Verification
 
