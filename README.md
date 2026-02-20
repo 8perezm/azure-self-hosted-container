@@ -43,7 +43,6 @@ AZP_AGENT_NAME=docker-agent-01
 ```
 
 **Important Security Notes:**
-- ⚠️ **Never commit the `.env` file to version control** — it contains your PAT token
 - Restrict file permissions: `chmod 600 .env`
 - Rotate your PAT token regularly
 - Use a dedicated token for this agent only
@@ -152,42 +151,6 @@ docker-compose down
 # Remove the agent from Azure DevOps (optional)
 # The agent will be marked as offline after 30 days of inactivity
 ```
-
-## Security Considerations
-
-- **Token Management**: Treat the PAT token like a password. Rotate periodically.
-- **Privileged Mode**: This container runs in privileged mode to support Docker-in-Docker.
-- **Network Access**: Ensure the container has network access to your Azure DevOps organization.
-- **Resource Limits**: Consider adding memory and CPU limits in `compose.yaml` for production use.
-
-## Advanced Configuration
-
-### Add Resource Limits
-
-```yaml
-services:
-  azdo-agent:
-    # ... other config ...
-    deploy:
-      resources:
-        limits:
-          cpus: '2'
-          memory: 4G
-        reservations:
-          cpus: '1'
-          memory: 2G
-```
-
-### Mount Docker Socket (Alternative to DinD)
-
-Uncomment the volume in `compose.yaml` to use the host's Docker daemon instead of DinD:
-
-```yaml
-volumes:
-  - /var/run/docker.sock:/var/run/docker.sock
-```
-
-This shares the host Docker daemon but uses fewer resources.
 
 ## References
 
