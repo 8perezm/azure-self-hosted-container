@@ -1,0 +1,12 @@
+services:
+  azdo-agent:
+    build: .
+    container_name: azdo-agent
+    restart: unless-stopped
+    privileged: true
+    env_file: .env
+
+    environment:
+      AZP_URL: https://dev.azure.com/yourorganization
+      AZP_POOL: Default
+      AZP_AGENT_NAME: docker-agent-01
